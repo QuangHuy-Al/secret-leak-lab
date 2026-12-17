@@ -1,0 +1,5 @@
+title = "Week 2 lab - synthetic pattern only"
+[[rules]]
+id = "week2-dummy"
+description = "Synthetic training marker"
+regex = 'LAB_ONLY_[A-Z0-9]{20}'
