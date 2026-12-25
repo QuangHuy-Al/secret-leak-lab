@@ -1,0 +1,10 @@
+UTC 2026-12-25T04:24:44+00:00
+git version 2.55.0.windows.5 | git-filter-repo 2.47.0
+Gitleaks 8.30.1 | week-02/lab.toml | git --all | remotes=0
+E7-before | commits=2 | HEAD=d9dbd0ca96ef | demo.env in HEAD=True | findings=1 | exit=10
+  week2-dummy | demo.env | commit=d9dbd0ca96ef
+Mock issuer | old rejected | replacement accepted
+E7-after-delete | commits=3 | HEAD=8f3ef33b210b | demo.env in HEAD=False | findings=1 | exit=10
+  week2-dummy | demo.env | commit=d9dbd0ca96ef
+E8-filtered | commits=3 | HEAD=7a45b233414f | demo.env in HEAD=False | findings=0 | exit=0
+PASS | current tree preserved | historical demo.env paths=0 | remotes=0
