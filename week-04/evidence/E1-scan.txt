@@ -1,0 +1,8 @@
+Project revision: c6db6a04e8910a7e2f1db0dcaedd69b4d822d549
+Script: week-03/test_scan.py
+UTC 2026-12-29T14:03:05+00:00
+git version 2.55.0.windows.5 | Python 3.12.14 | Gitleaks 8.30.1
+Config: week-02/lab.toml + [extend] useDefault = true (secret-scan.yml)
+Scope: one commit per case, separate scans in a temporary repository
+PASS Dummy: expected=10, actual=10, findings=1
+PASS Clean: expected=0, actual=0, findings=0
