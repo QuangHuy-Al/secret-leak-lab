@@ -32,10 +32,18 @@ Ba lượt dùng cùng quy tắc `week2-dummy` và cùng phạm vi `git --all`. 
 
 Mô hình trong bộ nhớ đã từ chối giá trị cũ và chấp nhận giá trị mới. Việc thu hồi chỉ được mô phỏng. Kết quả quét sạch giới hạn trong kho thử và quy tắc đã dùng.
 
-## E3 · Tiêu chí kiểm tra Pull Request
+## E3 · Kết quả kiểm tra Pull Request
 
-- Mở Pull Request từ `week-04-tests` vào `main`. Đối chiếu mã commit với [lượt chạy do Pull Request kích hoạt](https://github.com/QuangHuy-Al/secret-leak-lab/actions/workflows/secret-scan.yml?query=event%3Apull_request).
-- Xác nhận sự kiện `pull_request`, bước quét commit mới và bước kiểm thử hai ca đều thành công. Lưu URL của Pull Request, URL lượt chạy và ảnh kết quả.
-- Sau khi hợp nhất, kiểm tra riêng [lượt push trên main](https://github.com/QuangHuy-Al/secret-leak-lab/actions/workflows/secret-scan.yml?query=branch%3Amain+event%3Apush).
+[Pull Request #1](https://github.com/QuangHuy-Al/secret-leak-lab/pull/1) đưa commit [5dae9d9](https://github.com/QuangHuy-Al/secret-leak-lab/commit/5dae9d9c82b8948d35086e86f7b74ca52220fed5) từ `week-04-tests` vào `main`. Tiêu chí đạt là workflow Secret scan chạy khi mở Pull Request, kiểm tra thành công cả hai bước và tiếp tục chạy thành công trên `main` sau khi hợp nhất.
 
-Trong giao diện Actions, E1 và E2 là tên hai bước của workflow tuần 3. Trong báo cáo tuần 4, E1 và E2 lần lượt là tệp kết quả quét từng commit và tệp diễn tập lịch sử.
+| Sự kiện | Nhánh | Commit | GitHub Actions | Kết quả |
+|---|---|---|---|---|
+| Push nhánh thử | `week-04-tests` | `5dae9d9` | [52537629067](https://github.com/QuangHuy-Al/secret-leak-lab/actions/runs/52537629067) | Đạt |
+| Mở Pull Request #1 | `week-04-tests` → `main` | `5dae9d9` | [52537934227](https://github.com/QuangHuy-Al/secret-leak-lab/actions/runs/52537934227) | Đạt |
+| Push sau khi hợp nhất | `main` | [30979b8](https://github.com/QuangHuy-Al/secret-leak-lab/commit/30979b86ecf72601823d7fb4d13a598501ba952f) | [52538364087](https://github.com/QuangHuy-Al/secret-leak-lab/actions/runs/52538364087) | Đạt |
+
+[Ảnh E3a](evidence/E3-pull-request.webp) ghi nhận hai kiểm tra trước khi hợp nhất đều đạt và không có xung đột. [Ảnh E3b](evidence/E3b-merged.webp) xác nhận GitHub đã hợp nhất và đóng PR. Lượt chạy thứ ba trên `main` được kiểm tra riêng qua GitHub Actions.
+
+Ở cả lượt `pull_request` và lượt `push` sau khi hợp nhất, hai bước **E1 – Scan incoming commits** và **E2 – Check dummy and clean commits** đều báo `success`. Các tên bước này thuộc workflow tuần 3. Trong báo cáo tuần 4, E1 và E2 là hai tệp kết quả kiểm thử cục bộ ở trên.
+
+PR này chỉ thay đổi tài liệu và kết quả kiểm thử. Mẫu giả được tạo trong kho tạm. Phiên thử xác nhận workflow chạy trên PR sạch, chưa kiểm chứng quy tắc bắt buộc chặn merge khi kiểm tra thất bại.
